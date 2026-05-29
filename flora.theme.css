@@ -1,0 +1,302 @@
+/**
+ * @name Flora
+ * @description A Discord theme by Lexius — forest green glass, soft animations, zero :has() lag.
+ * @author Lexius-CoS
+ * @version 1.0.0
+ * @website https://github.com/Lexius-CoS/flora
+ * @source https://github.com/Lexius-CoS/flora/blob/main/flora.theme.css
+ * @updateUrl https://raw.githubusercontent.com/Lexius-CoS/flora/main/flora.theme.css
+*/
+
+/* ═══════════════════════════════════════════════════
+   BASE — Translucence by CapnKitten
+   Provides the glass/translucent layer system.
+   ═══════════════════════════════════════════════════ */
+@import url('https://capnkitten.github.io/BetterDiscord/Themes/Translucence/css/source.css');
+
+/* ═══════════════════════════════════════════════════
+   DESIGN TOKENS
+   ═══════════════════════════════════════════════════ */
+:root {
+	/* — Wallpaper — */
+	--app-bg: url(https://raw.githubusercontent.com/Lexius-CoS/flora/main/assets/wallpaper.png);
+	--app-blur: 2px;
+	--app-margin: 16px;
+	--app-radius: 12px;
+
+	/* — Typography — */
+	--main-font: 'gg sans', 'Noto Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+	--code-font: 'Consolas', 'Andale Mono WT', 'Andale Mono', 'Lucida Console', monospace;
+	--title-style: center;
+
+	/* — Accent — Sage Green — */
+	--accent-hue: 145;
+	--accent-saturation: 45%;
+	--accent-lightness: 52%;
+	--accent-hsl: var(--accent-hue), calc(var(--accent-saturation) * var(--saturation-factor)), var(--accent-lightness);
+	--accent-opacity: 1;
+	--accent-text-color: #fff;
+
+	/* — Alert — */
+	--alert-hue: 359;
+	--alert-saturation: 66.7%;
+	--alert-lightness: 54.1%;
+	--alert-hsl: var(--alert-hue), calc(var(--alert-saturation) * var(--saturation-factor)), var(--alert-lightness);
+	--alert-opacity: 1;
+	--alert-action-color: #fff;
+	--alert-text-color: #fff;
+
+	/* — Surfaces — Deep Forest — */
+	--main-rgb: 10, 20, 12;
+	--main-content-opacity: 0.4;
+	--sidebar-opacity: 0.55;
+	--main-content-color: rgba(var(--main-rgb), var(--main-content-opacity));
+	--sidebar-color: rgba(var(--main-rgb), var(--sidebar-opacity));
+
+	/* — Messages — */
+	--message-color: rgba(10, 20, 12, 0.45);
+	--message-color-hover: rgba(10, 20, 12, 0.55);
+	--message-radius: var(--app-radius);
+	--message-padding-top: 10px;
+	--message-padding-side: 12px;
+
+	/* — Mention — */
+	--mention-hue: var(--accent-hue);
+	--mention-saturation: var(--accent-saturation);
+	--mention-lightness: var(--accent-lightness);
+	--mention-hsl: var(--mention-hue), calc(var(--mention-saturation) * var(--saturation-factor)), var(--mention-lightness);
+	--mention-opacity: 0.25;
+
+	/* — Reply — */
+	--reply-hue: var(--accent-hue);
+	--reply-saturation: 45%;
+	--reply-lightness: 52%;
+	--reply-hsl: var(--reply-hue), calc(var(--reply-saturation) * var(--saturation-factor)), var(--reply-lightness);
+	--reply-opacity: 1;
+
+	/* — Notification — */
+	--notification-color: #fff;
+	--list-item-radius: var(--app-radius);
+
+	/* — Textarea — */
+	--textarea-color: 10, 20, 12;
+	--textarea-alpha: 0.4;
+	--textarea-alpha-focus: 0.55;
+	--textarea-text-color: #e8e8e8;
+	--textarea-placeholder-color: #8a9a8a;
+	--textarea-radius: 24px;
+	--textarea-block-color: rgba(10, 20, 12, 0.5);
+	--textarea-block-text-color: #c0c8c0;
+	--input-height: 40px;
+	--input-radius: calc(var(--input-height) / 2);
+
+	/* — Cards — */
+	--card-color: rgba(10, 20, 12, 0.45);
+	--card-color-hover: rgba(10, 20, 12, 0.55);
+	--card-color-select: rgba(10, 20, 12, 0.7);
+	--card-radius: var(--app-radius);
+	--card-header-shadow: none;
+
+	/* — Buttons — */
+	--button-height: 34px;
+	--button-padding: 0 20px;
+	--button-color: hsla(var(--accent-hsl), var(--accent-opacity));
+	--button-action-color: #fff;
+	--button-text-color: var(--accent-text-color);
+	--button-radius: 17px;
+
+	/* — Switch — */
+	--switch-slider-color: hsla(145, 10%, 35%, 0.85);
+	--switch-knob-color: hsl(0, 0%, 12%);
+
+	/* — Popouts — */
+	--popout-color: rgba(10, 20, 12, 0.7);
+	--popout-blur: 3px;
+	--popout-header-opacity: 0.3;
+	--popout-header-shadow: none;
+	--popout-radius: var(--app-radius);
+	--popout-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+
+	/* — Status — */
+	--nowplaying-color: 88, 101, 242;
+	--streaming-color: 89, 54, 149;
+	--spotify-color: 29, 185, 84;
+	--server-folder-color: rgba(255, 255, 255, 0.08);
+
+	/* — Tooltips — */
+	--supporter-color: hsla(var(--accent-hsl), var(--accent-opacity));
+	--tooltip-color: hsla(var(--accent-hsl), var(--accent-opacity));
+	--tooltip-text-color: var(--accent-text-color);
+	--tooltip-font-size: 14px;
+	--tooltip-padding: 8px 14px;
+	--tooltip-radius: 8px;
+	--tooltip-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+
+	/* — Interactive States — */
+	--interactive-normal: #96a896;
+	--interactive-hover: #b8d0b8;
+	--interactive-active: #d8f0d8;
+	--interactive-muted: #5a6a5a;
+	--channels-default: var(--interactive-normal);
+	--header-secondary: #c8d4c8;
+	--background-primary: transparent;
+	--text-muted: var(--interactive-normal);
+
+	/* — Motion — */
+	--transition-time: 150ms;
+	--transition-type: cubic-bezier(0.4, 0, 0.2, 1);
+
+	/* — Scrollbar — */
+	--scrollbar-color: 120, 160, 120;
+	--scrollbar-color-alt: 80, 120, 80;
+	--scrollbar-opacity: 0.2;
+	--scrollbar-opacity-hover: 0.35;
+
+	/* — Background Modifiers — */
+	--background-modifier-hover: rgba(100, 160, 100, 0.07);
+	--background-modifier-selected: rgba(100, 160, 100, 0.12);
+}
+
+/* ═══════════════════════════════════════════════════
+   GLASS — Targeted blur (no :has() selectors)
+   ═══════════════════════════════════════════════════ */
+
+[class*="sidebar_"] {
+	backdrop-filter: blur(2px) !important;
+	-webkit-backdrop-filter: blur(2px) !important;
+}
+
+[class*="chatContent_"] {
+	backdrop-filter: blur(1px) !important;
+	-webkit-backdrop-filter: blur(1px) !important;
+}
+
+[class*="membersWrap_"] {
+	backdrop-filter: blur(2px) !important;
+	-webkit-backdrop-filter: blur(2px) !important;
+}
+
+[class*="popout_"] {
+	backdrop-filter: blur(3px) !important;
+	-webkit-backdrop-filter: blur(3px) !important;
+}
+
+[class*="tooltip_"] {
+	backdrop-filter: blur(3px) !important;
+	-webkit-backdrop-filter: blur(3px) !important;
+}
+
+/* ═══════════════════════════════════════════════════
+   ANIMATIONS — GPU-only (opacity + transform)
+   ═══════════════════════════════════════════════════ */
+
+[class*="message_"][class*="cozy_"] {
+	animation: flora-fadeIn 200ms ease-out;
+}
+
+@keyframes flora-fadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+[class*="wrapper_"]:hover {
+	transform: translateY(-1px);
+}
+
+[class*="avatar_"]:hover {
+	transform: scale(1.05);
+}
+
+[class*="button_"]:hover {
+	transform: translateY(-1px);
+}
+
+/* ═══════════════════════════════════════════════════
+   CLEANUP — Remove glow/blur artifacts from base
+   ═══════════════════════════════════════════════════ */
+
+[class*="childWrapper_"]:hover { box-shadow: none !important; }
+[class*="modeSelected_"] { box-shadow: none !important; }
+[class*="iconWrapper_"]:hover { box-shadow: none !important; }
+[class*="member_"]:hover { box-shadow: none !important; }
+[class*="replying_"] { box-shadow: none !important; }
+[class*="badge_"] { box-shadow: none !important; }
+
+[class*="username_"]:hover { text-shadow: none !important; }
+
+[class*="icon_"] { filter: none !important; }
+
+[class*="container_"]::after {
+	animation: none !important;
+	-webkit-animation: none !important;
+}
+
+/* ═══════════════════════════════════════════════════
+   POLISH — Visual refinements
+   ═══════════════════════════════════════════════════ */
+
+[class*="guilds_"] {
+	background: rgba(8, 16, 8, 0.6) !important;
+}
+
+[class*="pill_"][class*="unread_"] {
+	background: hsl(var(--accent-hsl)) !important;
+}
+
+[class*="modeSelected_"] {
+	background: hsla(var(--accent-hsl), 0.15) !important;
+	color: hsl(var(--accent-hsl)) !important;
+}
+
+[class*="typing_"] {
+	background: rgba(10, 20, 12, 0.3) !important;
+	border-radius: var(--app-radius) !important;
+}
+
+[class*="newMessageBar_"] {
+	background: hsla(var(--accent-hsl), 0.3) !important;
+	backdrop-filter: blur(2px) !important;
+	-webkit-backdrop-filter: blur(2px) !important;
+}
+
+[class*="codeBlock_"] {
+	background: rgba(5, 10, 5, 0.6) !important;
+	border: 1px solid rgba(100, 160, 100, 0.15) !important;
+}
+
+[class*="inlineCode_"] {
+	background: rgba(100, 160, 100, 0.12) !important;
+	color: #b8d8b8 !important;
+}
+
+[class*="embed_"] {
+	border-left: 3px solid hsla(var(--accent-hsl), 0.5) !important;
+	background: rgba(10, 20, 12, 0.35) !important;
+}
+
+[class*="anchor_"] {
+	color: hsl(var(--accent-hsl)) !important;
+}
+
+[class*="scroller_"]::-webkit-scrollbar {
+	width: 6px !important;
+}
+
+[class*="scroller_"]::-webkit-scrollbar-thumb {
+	background: rgba(120, 160, 120, 0.25) !important;
+	border-radius: 3px !important;
+}
+
+[class*="scroller_"]::-webkit-scrollbar-thumb:hover {
+	background: rgba(120, 160, 120, 0.4) !important;
+}
+
+[class*="scroller_"]::-webkit-scrollbar-track {
+	background: transparent !important;
+}
