@@ -16,7 +16,7 @@ A Discord theme by Lexius — forest green glass, soft animations, zero `:has()`
 1. **Settings** → **Themes** → **Online Themes**
 2. Paste:
 ```
-https://raw.githubusercontent.com/Lexius-CoS/flora/main/flora.theme.css
+https://raw.githubusercontent.com/Lexius-CoS/flora-discord-theme/main/flora.theme.css
 ```
 3. Save
 
