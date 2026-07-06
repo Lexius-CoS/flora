@@ -3,9 +3,9 @@
  * @description A Discord theme by Lexius — forest green glass, soft animations, zero :has() lag.
  * @author Lexius-CoS
  * @version 1.0.0
- * @website https://github.com/Lexius-CoS/flora
- * @source https://github.com/Lexius-CoS/flora/blob/main/flora.theme.css
- * @updateUrl https://raw.githubusercontent.com/Lexius-CoS/flora/main/flora.theme.css
+ * @website https://github.com/Lexius-CoS/flora-discord-theme
+ * @source https://github.com/Lexius-CoS/flora-discord-theme/blob/main/flora.theme.css
+ * @updateUrl https://raw.githubusercontent.com/Lexius-CoS/flora-discord-theme/main/flora.theme.css
 */
 
 /* ═══════════════════════════════════════════════════
@@ -19,7 +19,7 @@
    ═══════════════════════════════════════════════════ */
 :root {
 	/* — Wallpaper — */
-	--app-bg: url(https://raw.githubusercontent.com/Lexius-CoS/flora/main/assets/wallpaper.png);
+	--app-bg: url(https://raw.githubusercontent.com/Lexius-CoS/flora-discord-theme/main/assets/wallpaper.png);
 	--app-blur: 2px;
 	--app-margin: 16px;
 	--app-radius: 12px;
@@ -205,17 +205,12 @@
 	}
 }
 
-[class*="wrapper_"]:hover {
-	transform: translateY(-1px);
-}
 
-[class*="avatar_"]:hover {
+/* Group hover: lift avatar image only when its direct wrapper is hovered */
+[class*="avatar_"]:hover img {
 	transform: scale(1.05);
 }
 
-[class*="button_"]:hover {
-	transform: translateY(-1px);
-}
 
 /* ═══════════════════════════════════════════════════
    CLEANUP — Remove glow/blur artifacts from base
